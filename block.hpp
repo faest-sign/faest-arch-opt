@@ -18,12 +18,14 @@ using block512 = block<512>;
 
 }
 
-#ifdef __AVX2__
+#ifdef FAEST_FORCE_SCALAR
+#include "scalar/block_impl.hpp"
+#elifdef __AVX2__
 #include "avx2/block_impl.hpp"
 #elifdef __aarch64__
 #include "aarch64/block_impl.hpp"
 #else
-#error "unsupported architecture"
+#include "scalar/block_impl.hpp"
 #endif
 
 namespace faest

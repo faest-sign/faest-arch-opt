@@ -4,12 +4,14 @@
 #include "block.hpp"
 #include "util.hpp"
 
-#ifdef __AVX2__
+#ifdef FAEST_FORCE_SCALAR
+#include "scalar/transpose_impl.hpp"
+#elifdef __AVX2__
 #include "avx2/transpose_impl.hpp"
 #elifdef __aarch64__
 #include "aarch64/transpose_impl.hpp"
 #else
-#error "unsupported architecture"
+#include "scalar/transpose_impl.hpp"
 #endif
 
 namespace faest

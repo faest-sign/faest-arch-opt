@@ -3,12 +3,14 @@
 
 #include "parameters.hpp"
 
-#ifdef __AVX2__
+#ifdef FAEST_FORCE_SCALAR
+#include "scalar/transpose_secpar_impl.hpp"
+#elifdef __AVX2__
 #include "avx2/transpose_secpar_impl.hpp"
 #elifdef __aarch64__
 #include "aarch64/transpose_secpar_impl.hpp"
 #else
-#error "unsupported architecture"
+#include "scalar/transpose_secpar_impl.hpp"
 #endif
 
 namespace faest

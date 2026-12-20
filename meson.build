@@ -18,8 +18,15 @@ if cpu_family == 'aarch64'
 elif cpu_family == 'x86_64'
   arch = 'avx2'
   add_global_arguments('-march=native', '-mtune=native', language : ['c', 'cpp'])
+elif cpu_family == 'xtensa'
+  # ESP32-S3: portable scalar backend, long calls for the 1 MB text window
+  arch = 'scalar'
+  add_global_arguments('-DFAEST_FORCE_SCALAR', '-DFAEST_RANDOM_ESP32', '-mlongcalls',
+                       language : ['c', 'cpp'])
 else
-  error('Unsupported CPU family: ' + cpu_family)
+  # portable scalar backend (any other target without a SIMD backend)
+  arch = 'scalar'
+  add_global_arguments('-DFAEST_FORCE_SCALAR', language : ['c', 'cpp'])
 endif
 
 # Flags from the old Makefile

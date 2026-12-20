@@ -1,9 +1,11 @@
-#ifdef __AVX2__
+#ifdef FAEST_FORCE_SCALAR
+#include "scalar/aes_impl.cpp"
+#elifdef __AVX2__
 #include "avx2/aes_impl.cpp"
 #elifdef __aarch64__
 #include "aarch64/aes_impl.cpp"
 #else
-#error "unsupported architecture"
+#include "scalar/aes_impl.cpp"
 #endif
 
 namespace faest {
