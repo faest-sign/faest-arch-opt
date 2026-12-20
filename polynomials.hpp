@@ -1163,12 +1163,14 @@ template <size_t size> poly<size> poly_exp(poly<size> base, size_t power)
 } // namespace detail
 } // namespace faest
 
-#ifdef __AVX2__
+#ifdef FAEST_FORCE_SCALAR
+#include "scalar/polynomials_impl.hpp"
+#elifdef __AVX2__
 #include "avx2/polynomials_impl.hpp"
 #elifdef __aarch64__
 #include "aarch64/polynomials_impl.hpp"
 #else
-#error "unsupported architecture"
+#include "scalar/polynomials_impl.hpp"
 #endif
 
 #endif

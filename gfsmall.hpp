@@ -1,12 +1,14 @@
 #ifndef GFSMALL_HPP
 #define GFSMALL_HPP
 
-#ifdef __AVX2__
+#ifdef FAEST_FORCE_SCALAR
+#include "scalar/gfsmall_impl.hpp"
+#elifdef __AVX2__
 #include "avx2/gfsmall_impl.hpp"
 #elifdef __aarch64__
 #include "aarch64/gfsmall_impl.hpp"
 #else
-#error "unsupported architecture"
+#include "scalar/gfsmall_impl.hpp"
 #endif
 
 #include "block.hpp"

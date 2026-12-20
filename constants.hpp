@@ -3,12 +3,14 @@
 
 // Constants that are used in the implementation
 
-#ifdef __AVX2__
+#ifdef FAEST_FORCE_SCALAR
+#include "scalar/constants_impl.hpp"
+#elifdef __AVX2__
 #include "avx2/constants_impl.hpp"
 #elifdef __aarch64__
 #include "aarch64/constants_impl.hpp"
 #else
-#error "unsupported architecture"
+#include "scalar/constants_impl.hpp"
 #endif
 
 #include "crt_constants.hpp"

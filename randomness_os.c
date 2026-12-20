@@ -22,6 +22,14 @@ int rand_bytes(uint8_t* dst, size_t len) {
   OQS_randombytes(dst, len);
   return 0;
 }
+#elif defined(FAEST_RANDOM_ESP32)
+/* ESP32-S3 build: the hardware RNG lives in the ESP-IDF symbol esp_fill_random(). */
+extern void esp_fill_random(void* buf, size_t len);
+
+int rand_bytes(uint8_t* dst, size_t len) {
+  esp_fill_random(dst, len);
+  return 0;
+}
 #else
 
 #if (defined(HAVE_SYS_RANDOM_H) && defined(HAVE_GETRANDOM)) ||                                     \
